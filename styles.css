@@ -35,10 +35,25 @@ img {
   background-size: contain;
 }
 
+/* font family */
+
+@font-face {
+  font-family: "NotosansItalic";
+  src: url(./assets/fonts/NotoSans-Italic-VariableFont_wdth\,wght.ttf);
+}
+
+@font-face {
+  font-family: "NotosansVariable";
+  src: url(./assets/fonts/NotoSans-VariableFont_wdth\,wght.ttf);
+}
+
+
+
 body {
   min-height: 100dvh;
   background: var(--Light--Gradient);
   background-repeat: no-repeat;
+  font-family: 'NotosansVariable';
 }
 
 .wrapper {
@@ -59,22 +74,6 @@ body {
   justify-content: space-between;
   border-radius: 1rem;
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 .theme-change-btn {
   cursor: pointer;
@@ -98,6 +97,18 @@ body {
 .dark-switch-btn:hover {
   background-color: var(--Neutral--300);
 }
+
+/* extension listing button */
+
+.btn-text{
+  color: var(--Neutral--900)!important;
+  font-weight: 600;
+}
+
+
+
+
+
 
 /* when light theme change to dark */
 body.active-dark {
@@ -130,6 +141,12 @@ body.active-dark {
   align-items: center;
   justify-content: space-between;
 }
+@media screen and (max-width:680px ){
+  .extension-header{
+    flex-direction: column;
+    gap: 1rem;
+  }
+}
 
 button {
   display: block;
@@ -152,6 +169,23 @@ button {
 .btn-list:focus {
   outline: 1px solid var(--Red--400);
 }
+.btn-list:hover{
+  background-color:var(--Neutral--100);
+}
+
+.dark-active{
+  background-color: var(--Neutral--800);
+  color: var(--Neutral--100);
+}
+.dark-active:hover{
+  background-color: var(--Neutral--600);
+  
+}
+
+
+
+
+
 
 /* activelist */
 
@@ -178,6 +212,21 @@ button {
   row-gap: 1rem;
 }
 
+@media screen and (max-width:980px) {
+   .extension-list{
+    grid-template-columns: repeat(2,minmax(0,1fr));
+   }
+}
+
+@media screen and (max-width:680px ) {
+  .extension-list{
+    grid-template-columns: 1fr;
+  }
+}
+
+
+
+
 .extension {
   height: 100%;
   background-color: var(--Neutral--0);
@@ -193,6 +242,29 @@ button {
     gap: 1rem;
   }
 }
+
+h2,h3 {
+  color: var(--Neutral--900);
+}
+
+p{
+  color: var(--Neutral--600);
+}
+
+/* color to white */
+.dark-white{
+  color: var(--Neutral--0);
+}
+/* color to  */
+.dark-box{
+  background-color: var(--Neutral--800)!important;
+}
+
+/* color to light gray */
+.dark-gray{
+  color: var(--Neutral--300);
+}
+
 
 .extension-description {
   display: flex;
@@ -231,7 +303,8 @@ button {
     border-radius: 1rem;
     cursor: pointer;
     position: relative;
-    
+    padding-left: .1rem;
+    padding-right: .1rem;
 }
 .toggle-circle{
     background-color:var(--Neutral--0);
@@ -240,11 +313,12 @@ button {
     border-radius: 50%;
     position: absolute;
     left: .12rem;
-    top: .09rem
+    top: .09rem;
+    transition: .3s ease-in;
 }
 
 .toggleAnim{
-    transition: .3s ease-in;
+    
     transform: translateX(1rem);
 }
 

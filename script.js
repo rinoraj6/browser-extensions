@@ -1,13 +1,19 @@
 const btnAll = document.getElementById("btn-all-extension");
 const btnActive = document.getElementById("btn-active-extension");
 const btnInActive = document.getElementById("btn-inactive-extension");
+const btnList = document.querySelectorAll(".btn-list");
 
 const themeChangeBtn = document.getElementById("theme-change-btn");
 const body = document.querySelector("body");
 const browseBar = document.querySelector(".browse-bar");
 const darkSwitchBtn = document.querySelector(".dark-switch-btn");
 const lightSwitchBtn = document.querySelector(".light-switch-btn");
-const whiteText = document.getElementById('white-text');
+const whiteText = document.getElementById("white-text");
+const extensionName = document.querySelector(".extension-section-head");
+
+// for all h3 and p
+
+let isThemeLight = true;
 
 // extension class main
 const extensionList = document.querySelector(".extension-list");
@@ -33,6 +39,7 @@ window.addEventListener("load", () => {
   //   ALl extension
   if (isAllExtentsion) {
     btnAll.classList.add("active-list");
+
     if (
       btnActive.classList.contains("active-list") ||
       btnInActive.classList.contains("active-list")
@@ -40,7 +47,6 @@ window.addEventListener("load", () => {
       btnActive.classList.remove("active-list");
       btnInActive.classList.remove("active-list");
     }
-
 
     // JSON fetch
     fetch("./data.JSON")
@@ -61,12 +67,12 @@ window.addEventListener("load", () => {
           extensionRowDetails.appendChild(extensionLogo); // append logo to first row
 
           const extensionDescription = document.createElement("div"); // extension description text div
-          extensionDescription.className = "extension-description"; 
+          extensionDescription.className = "extension-description";
 
           const extensionName = document.createElement("h3"); // extension name
           const extenstionText = document.createElement("p"); // extension description
 
-          extensionName.textContent = dataElement.name; 
+          extensionName.textContent = dataElement.name;
           extenstionText.textContent = dataElement.description;
           extensionDescription.appendChild(extensionName);
           extensionDescription.appendChild(extenstionText);
@@ -98,8 +104,7 @@ window.addEventListener("load", () => {
           singleExtension.append(extensionStat);
           extensionList.appendChild(singleExtension);
 
-
-          // toggle btn 
+          // toggle btn
           toggleBtn.addEventListener("click", () => {
             toggleCircle.classList.toggle("toggleAnim");
             if (toggleBtn.classList.contains("active-extension")) {
@@ -111,7 +116,6 @@ window.addEventListener("load", () => {
             }
           });
 
-
           // show extension based on all active or inactive status
           // using remove extension class // display none
           btnAll.addEventListener("click", () => {
@@ -121,7 +125,7 @@ window.addEventListener("load", () => {
               btnActive.classList.contains("active-list") ||
               btnInActive.classList.contains("active-list")
             ) {
-              btnAll.classList.add('active-list');
+              btnAll.classList.add("active-list");
               btnInActive.classList.remove("active-list");
               btnActive.classList.remove("active-list");
             }
@@ -137,7 +141,7 @@ window.addEventListener("load", () => {
               btnAll.classList.contains("active-list") ||
               btnInActive.classList.contains("active-list")
             ) {
-              btnActive.classList.add('active-list');
+              btnActive.classList.add("active-list");
               btnAll.classList.remove("active-list");
               btnInActive.classList.remove("active-list");
             }
@@ -152,7 +156,7 @@ window.addEventListener("load", () => {
               btnAll.classList.contains("active-list") ||
               btnActive.classList.contains("active-list")
             ) {
-              btnInActive.classList.add('active-list');
+              btnInActive.classList.add("active-list");
               btnAll.classList.remove("active-list");
               btnActive.classList.remove("active-list");
             }
@@ -160,19 +164,46 @@ window.addEventListener("load", () => {
         });
       });
   }
-
 });
-
-
-
-
-
 
 // theme change btn
 themeChangeBtn.addEventListener("click", () => {
-  body.classList.toggle("active-dark");
-  browseBar.classList.toggle("active");
-  darkSwitchBtn.classList.toggle("active");
-  lightSwitchBtn.classList.toggle("active");
-  whiteText.classList.toggle('white-text')
+  if (isThemeLight) isThemeLight = false;
+  else isThemeLight = true;
+
+  body.classList.toggle("active-dark"); // body color
+  browseBar.classList.toggle("active"); // browse bar color
+  darkSwitchBtn.classList.toggle("active"); // dark btn color
+  lightSwitchBtn.classList.toggle("active"); // light btn color
+  whiteText.classList.toggle("white-text"); // logo text color change
+  extensionName.classList.toggle("dark-white"); // extension head text color
+
+  if (isThemeLight == false) {
+    btnList.forEach((element) => {
+      element.classList.add("dark-active");
+    });
+  } else {
+    btnList.forEach((element) => {
+      element.classList.remove("dark-active");
+    });
+  }
+
+  // for each extension box
+  for (let i = 0; i < extensionList.children.length; i++) {
+    extensionList.children[i].classList.toggle("dark-box");
+  }
+
+  // for all h3
+  for (let i = 0; i < extensionList.children.length; i++) {
+    extensionList.children[
+      i
+    ].childNodes[0].children[1].childNodes[0].classList.toggle("dark-white");
+  }
+
+  // for all p
+  for (let i = 0; i < extensionList.children.length; i++) {
+    extensionList.children[
+      i
+    ].childNodes[0].children[1].childNodes[1].classList.toggle("dark-gray");
+  }
 });
