@@ -86,6 +86,7 @@ window.addEventListener("load", () => {
 
           const toggleBtn = document.createElement("div");
           toggleBtn.className = "toggle-btn";
+          // if ()
           if (dataElement.isActive == true) {
             toggleBtn.classList.add("active-extension");
           }
@@ -94,6 +95,17 @@ window.addEventListener("load", () => {
           }
           const toggleCircle = document.createElement("div");
           toggleCircle.className = "toggle-circle";
+
+          if (dataElement.isActive){
+            toggleCircle.classList.add('active-toggle')
+          }
+          else if (dataElement.isActive == false){
+            toggleCircle.classList.add('inactive-toggle')
+          }
+          
+
+
+
           toggleBtn.appendChild(toggleCircle);
 
           extensionStat.appendChild(btnRemove);
@@ -106,7 +118,14 @@ window.addEventListener("load", () => {
 
           // toggle btn
           toggleBtn.addEventListener("click", () => {
-            toggleCircle.classList.toggle("toggleAnim");
+            // toggleCircle.classList.toggle("toggleAnim");
+            if (dataElement.isActive){
+              toggleCircle.classList.toggle('toggleActive')
+            }
+            if (dataElement.isActive==false){
+              toggleCircle.classList.toggle('toggleInActive')
+            }
+
             if (toggleBtn.classList.contains("active-extension")) {
               toggleBtn.classList.remove("active-extension");
               toggleBtn.classList.add("inactive-extension");

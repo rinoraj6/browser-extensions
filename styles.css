@@ -303,8 +303,8 @@ p{
     border-radius: 1rem;
     cursor: pointer;
     position: relative;
-    padding-left: .1rem;
-    padding-right: .1rem;
+    padding-left: .2rem;
+    padding-right: .2rem;
 }
 .toggle-circle{
     background-color:var(--Neutral--0);
@@ -312,16 +312,25 @@ p{
     height: .8rem;
     border-radius: 50%;
     position: absolute;
-    left: .12rem;
     top: .09rem;
     transition: .3s ease-in;
 }
 
-.toggleAnim{
-    
-    transform: translateX(1rem);
+.active-toggle{
+  left: .12rem;
+}
+.inactive-toggle{
+  right: .12rem;
 }
 
+
+
+.toggleActive{
+    transform: translateX(.9rem);
+}
+.toggleInActive{
+    transform: translateX(-.9rem);
+}
 /* is extension active  */
 
 .active-extension{
